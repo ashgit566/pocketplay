@@ -1,5 +1,8 @@
 # PocketPlay
 
+## ▶ [Open PocketPlay](https://ashgit566.github.io/pocketplay/)
+On iPhone: open the link in **Safari** → Share → **Add to Home Screen**.
+
 A Safari web app that plays web-based indie games on iPhone: RPG Maker MV / MZ, TyranoBuilder, Construct and other HTML5 games, plus Game Boy Advance ROMs (`.gba`, your own dumps). No App Store, no Mac.
 
 **GBA:** tap **Add game** and pick a `.gba` (or a .zip with one inside). Touch controls: D-pad (slide for diagonals), A, B, L, R, Start, Select. ☰ has Quick save / Quick load (one slot per game), Restart, Exit. In-game saves are kept automatically, also if you delete and re-add the same ROM file.
