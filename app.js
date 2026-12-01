@@ -27,7 +27,7 @@ async function boot() {
     if (!sessionStorage.getItem('pp-reloaded')) { sessionStorage.setItem('pp-reloaded', '1'); location.reload(); return; }
   }
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-  $('#pick').addEventListener('change', (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) importZip(f); });
+  $('#pick').addEventListener('change', (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) importFile(f); });
   setupPlayer();
   await render();
 }
@@ -112,6 +112,35 @@ function newId() {
   return (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)).replace(/-/g, '').slice(0, 16);
 }
 
+function importFile(file) {
+  if (/\.gba$/i.test(file.name)) return importGba(file, file.name);
+  if (/\.zip$/i.test(file.name) || file.type === 'application/zip') return importZip(file);
+  alert('PocketPlay takes .zip files (web games, or a zipped .gba) and .gba files.');
+}
+
+// GBA: the ROM is stored as one file; saves are kept by mGBA under saveKey (from the file name),
+// so deleting and re-adding the same ROM keeps its saves.
+async function importGba(blob, name) {
+  try {
+    progress(0, 'Adding GBA game…');
+    const bytes = new Uint8Array(await blob.arrayBuffer());
+    if (bytes.length < 192 || bytes.length > 64e6 || bytes[0xb2] !== 0x96)
+      throw new Error("This doesn't look like a Game Boy Advance ROM (.gba).");
+    const base = name.split('/').pop().replace(/\.gba$/i, '');
+    const saveKey = base.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'game';
+    const id = newId();
+    await PPDB.putFiles([[id + '/rom.gba', new Blob([bytes])]]);
+    await PPDB.putGame({ id, title: base, engine: 'Game Boy Advance', kind: 'gba', size: bytes.length, files: 1,
+      start: 'rom.gba', saveKey, icon: null, added: Date.now() });
+    progress(1, 'Done');
+  } catch (err) {
+    alert(err && err.name === 'QuotaExceededError' ? 'Not enough storage for this game.' : (err.message || String(err)));
+  } finally {
+    progress(null);
+    render();
+  }
+}
+
 async function importZip(file) {
   let id = null;
   try {
@@ -121,6 +150,8 @@ async function importZip(file) {
     const start = entries
       .filter((e) => /(^|\/)index\.html?$/i.test(e.name))
       .sort((a, b) => a.name.split('/').length - b.name.split('/').length)[0];
+    const gba = !start && entries.find((e) => /\.gba$/i.test(e.name));
+    if (gba) { progress(null); return await importGba(await PPZip.readEntry(file, gba), gba.name); }
     if (!start) throw new Error(unsupportedReason(lowerAll));
 
     const startName = start.name.split('/').pop();
@@ -171,6 +202,7 @@ function setPad(on) {
 }
 
 function play(game) {
+  if (game.kind === 'gba') { location.href = 'gba.html?id=' + encodeURIComponent(game.id); return; }
   current = game;
   document.body.classList.add('playing');
   $('#player').hidden = false;
@@ -219,6 +251,6 @@ function setupPlayer() {
 }
 
 // Test hook (used by the desktop test, harmless on the phone).
-window.PP = { importZip, render, play, exitGame, sendKey, KEYS };
+window.PP = { importFile, importZip, render, play, exitGame, sendKey, KEYS };
 
 boot();

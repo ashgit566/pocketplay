@@ -4,6 +4,7 @@
   color-scheme: dark;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
 html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
   font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
 #home { max-width: 720px; margin: 0 auto;
@@ -57,3 +58,42 @@ body.playing #home { display: none; }
   width: 150px; height: 110px; }
 .act button { position: absolute; width: 64px; height: 64px; border-radius: 32px; font-size: 20px; font-weight: 700; }
 .act .a { right: 0; top: 0; } .act .b { left: 0; bottom: 0; }
+
+/* ---------- GBA player (gba.html) ---------- */
+body.gba { background: #000; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+body.gba #screen { position: fixed; left: 0; right: 0; top: env(safe-area-inset-top); display: grid; place-items: center; }
+body.gba canvas { width: 100vw; height: auto; aspect-ratio: 3 / 2; image-rendering: pixelated; background: #000; }
+#msg, #toast { position: fixed; left: 50%; transform: translateX(-50%); margin: 0; padding: 10px 14px; border-radius: 10px;
+  background: #1e212aee; z-index: 4; text-align: center; max-width: 90vw; }
+#msg { top: 40%; } #toast { top: calc(12px + env(safe-area-inset-top)); }
+body.gba .fab { position: fixed; left: 50%; transform: translateX(-50%); top: auto; bottom: calc(8px + env(safe-area-inset-bottom)); }
+body.gba #menu { position: fixed; top: auto; left: 50%; transform: translateX(-50%); bottom: calc(56px + env(safe-area-inset-bottom)); }
+
+#gpad { position: fixed; left: 0; right: 0; bottom: 0; top: calc(env(safe-area-inset-top) + 66.7vw); z-index: 2; }
+#gpad button, #gpad .dzone i { touch-action: none; background: #ffffff1c; border: 1px solid #ffffff40; color: #fff; padding: 0; font-weight: 700; }
+#gpad .on { background: #ffffff66 !important; }
+#gpad .sh { position: absolute; top: 12px; width: 84px; height: 40px; border-radius: 12px; }
+#gpad .sh.l { left: calc(12px + env(safe-area-inset-left)); } #gpad .sh.r { right: calc(12px + env(safe-area-inset-right)); }
+#gpad .dzone { position: absolute; left: calc(14px + env(safe-area-inset-left)); top: 50%; transform: translateY(-50%);
+  width: 156px; height: 156px; display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); touch-action: none; }
+#gpad .dzone i { font-style: normal; display: grid; place-items: center; border-radius: 10px; pointer-events: none; }
+#gpad .dzone .up { grid-area: 1 / 2; } #gpad .dzone .left { grid-area: 2 / 1; }
+#gpad .dzone .right { grid-area: 2 / 3; } #gpad .dzone .down { grid-area: 3 / 2; }
+#gpad .ab { position: absolute; right: calc(14px + env(safe-area-inset-right)); top: 50%; transform: translateY(-50%); width: 150px; height: 120px; }
+#gpad .ab button { position: absolute; width: 66px; height: 66px; border-radius: 33px; font-size: 20px; }
+#gpad .ab .a { right: 0; top: 0; } #gpad .ab .b { left: 0; bottom: 0; }
+#gpad .mid { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(64px + env(safe-area-inset-bottom)); display: flex; gap: 14px; }
+#gpad .mid button { width: 72px; height: 30px; border-radius: 15px; font-size: 13px; font-weight: 600; }
+
+/* Phone sideways: screen fills the height, controls sit over the sides. */
+@media (orientation: landscape) {
+  body.gba #screen { inset: 0; }
+  body.gba canvas { width: auto; height: 100vh; max-width: 100vw; }
+  #gpad { top: 0; pointer-events: none; }
+  #gpad > * { pointer-events: auto; }
+  #gpad button, #gpad .dzone i { opacity: .55; }
+  #gpad .sh { top: calc(10px + env(safe-area-inset-top)); }
+  #gpad .mid { bottom: calc(10px + env(safe-area-inset-bottom)); }
+  body.gba .fab { top: calc(8px + env(safe-area-inset-top)); bottom: auto; }
+  body.gba #menu { top: calc(56px + env(safe-area-inset-top)); bottom: auto; }
+}

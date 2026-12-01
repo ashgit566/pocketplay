@@ -2,9 +2,21 @@
 // from IndexedDB at  <scope>play/<gameId>/<path>  (case-insensitive paths, byte ranges).
 importScripts('db.js');
 
-const VERSION = 'pocketplay-v1';
+const VERSION = 'pocketplay-v2';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'db.js', 'zip.js', 'inject.js',
+  'gba.html', 'gba.js', 'gba/mgba.js', 'gba/mgba.wasm',
   'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
+
+// mGBA uses threads (SharedArrayBuffer), which need cross-origin isolation. GitHub Pages can't
+// send these headers, so the worker adds them, only for the GBA player and its files.
+const ISOLATE = { 'Cross-Origin-Opener-Policy': 'same-origin', 'Cross-Origin-Embedder-Policy': 'require-corp',
+  'Cross-Origin-Resource-Policy': 'same-origin' };
+function isolate(res) {
+  if (!res || res.status === 0) return res;
+  const headers = new Headers(res.headers);
+  for (const k in ISOLATE) headers.set(k, ISOLATE[k]);
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+}
 
 const MIME = {
   html: 'text/html; charset=utf-8', htm: 'text/html; charset=utf-8', js: 'text/javascript', mjs: 'text/javascript',
@@ -32,7 +44,8 @@ self.addEventListener('fetch', (e) => {
   const rel = url.slice(scope.length);
   if (rel.startsWith('play/')) { e.respondWith(serveGame(rel.slice(5), e.request)); return; }
   if (e.request.method !== 'GET') return;
-  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then((hit) => hit || fetch(e.request)));
+  const got = caches.match(e.request, { ignoreSearch: true }).then((hit) => hit || fetch(e.request));
+  e.respondWith(rel === 'gba.html' || rel === 'gba.js' || rel.startsWith('gba/') ? got.then(isolate) : got);
 });
 
 async function serveGame(path, request) {

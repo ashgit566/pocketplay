@@ -1,0 +1,7 @@
+mgba.js and mgba.wasm are mGBA compiled to WebAssembly, unchanged from the npm
+package @thenick775/mgba-wasm 2.6.0 (integrity sha512-Ia2tg44wHYMmkv2+rTGHkFcCdtJ8cWuz6QuPAsm2/fk413bmLMu3LykI28zCr1zWXgbc83eQxlVQTuu6qhgkbw==).
+
+mGBA is Copyright (c) 2013-2026 Jeffrey Pfau and contributors.
+WebAssembly port by Nicholas VanCise.
+License: Mozilla Public License 2.0 - https://www.mozilla.org/MPL/2.0/
+Source code: https://github.com/thenick775/mgba/tree/feature/wasm

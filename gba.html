@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#000000">
+  <title>PocketPlay · GBA</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="gba">
+  <div id="screen"><canvas id="canvas" width="240" height="160"></canvas></div>
+  <p id="msg" hidden></p>
+  <p id="toast" hidden></p>
+
+  <button id="menuBtn" class="fab" aria-label="Menu">☰</button>
+  <div id="menu" hidden>
+    <button data-act="save">Quick save</button>
+    <button data-act="load">Quick load</button>
+    <button data-act="restart">Restart game</button>
+    <button data-act="exit">Exit to library</button>
+  </div>
+
+  <div id="gpad">
+    <button data-btn="l" class="sh l">L</button>
+    <button data-btn="r" class="sh r">R</button>
+    <div class="dzone" aria-label="D-pad"><i class="up">▲</i><i class="left">◀</i><i class="right">▶</i><i class="down">▼</i></div>
+    <div class="ab">
+      <button data-btn="b" class="b">B</button>
+      <button data-btn="a" class="a">A</button>
+    </div>
+    <div class="mid">
+      <button data-btn="select">Select</button>
+      <button data-btn="start">Start</button>
+    </div>
+  </div>
+
+  <script src="db.js"></script>
+  <script type="module" src="gba.js"></script>
+</body>
+</html>
