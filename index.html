@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="PocketPlay">
+  <meta name="theme-color" content="#14161c">
+  <title>PocketPlay</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="home">
+    <header>
+      <h1>PocketPlay</h1>
+      <label class="btn primary">Add game<input id="pick" type="file" accept=".zip,application/zip"></label>
+    </header>
+    <p id="storage" class="muted"></p>
+    <div id="progress" hidden><div class="bar"><i></i></div><span></span></div>
+    <main id="library"></main>
+    <div id="empty" class="muted" hidden>
+      <p><b>No games yet.</b></p>
+      <p>On your PC, zip the game's folder (the one with <code>index.html</code> in it, for RPG Maker MV it's often inside <code>www</code>). Copy the .zip to your iPhone, then tap <b>Add game</b>.</p>
+      <p>Plays: RPG Maker MV / MZ, TyranoBuilder, Construct and other HTML5 games.</p>
+    </div>
+  </div>
+
+  <div id="player" hidden>
+    <iframe id="frame" title="Game" allow="autoplay; fullscreen; gamepad"></iframe>
+    <button id="menuBtn" class="fab" aria-label="Menu">☰</button>
+    <div id="menu" hidden>
+      <button data-act="controls">Touch controls: <b id="padState">off</b></button>
+      <button data-act="restart">Restart game</button>
+      <button data-act="exit">Exit to library</button>
+    </div>
+    <div id="pad" hidden>
+      <div class="dpad">
+        <button data-key="up" aria-label="Up">▲</button>
+        <button data-key="left" aria-label="Left">◀</button>
+        <button data-key="right" aria-label="Right">▶</button>
+        <button data-key="down" aria-label="Down">▼</button>
+      </div>
+      <div class="act">
+        <button data-key="cancel" class="b" aria-label="Cancel">B</button>
+        <button data-key="ok" class="a" aria-label="OK">A</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="db.js"></script>
+  <script src="zip.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
